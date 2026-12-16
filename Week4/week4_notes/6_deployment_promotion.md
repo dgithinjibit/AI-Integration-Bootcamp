@@ -1044,3 +1044,7 @@ classroom exercise.
 5. Test result - Category: mechanical, Priority: high
 6. Database - SQLite is ephemeral on Render Free; no persistent ticket storage
    was tested
+
+## CI/CD Quality Gate Verification
+
+Render's Auto-Deploy setting was changed from On Commit to After CI Checks Pass.
