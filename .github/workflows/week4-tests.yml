@@ -28,3 +28,6 @@ jobs:
                   SECRET_KEY_AI_ANALYZER: "ci-test-only-not-for-production"
                   OPENAI_API_KEY: "ci-test-placeholder"
               run: python -m unittest evals.test_eval_runner -v
+
+            - name: Simulate CI failure
+              run: exit 1
