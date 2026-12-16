@@ -1047,4 +1047,46 @@ classroom exercise.
 
 ## CI/CD Quality Gate Verification
 
-Render's Auto-Deploy setting was changed from On Commit to After CI Checks Pass.
+Render's Auto-Deploy setting was changed from `On Commit` to
+`After CI Checks Pass`.
+
+### Normal CI Test
+
+- Commit: `e39891d`
+- Confirmed GitHub Actions CI checks passed.
+- Tests passed → Render deployed successfully.
+
+### Simulated CI Failure
+
+- Commit: `8ac3c92`
+- Added a temporary step to `.github/workflows/week4-tests.yml` to deliberately
+  fail the workflow:
+
+    ```yaml
+    - name: Simulate CI failure
+      run: exit 1
+    ```
+
+- Confirmed GitHub Actions failed with exit code `1`.
+- Render blocked automatic deployment; the previous successful commit remained
+  live.
+
+### Workflow Restoration
+
+- Commit: `915e92c`
+- Removed the temporary failure step and its preceding blank line.
+- Confirmed GitHub Actions CI checks passed.
+- Render automatically deployed the restored workflow successfully.
+
+### Definition
+
+**CI/CD Quality Gate:** An automated checkpoint that prevents deployment when
+required CI checks fail.
+
+### Conclusion
+
+The experiment verified all three conditions:
+
+- Passing CI checks permitted deployment.
+- Failing CI checks prevented automatic deployment.
+- Restoring the workflow returned the pipeline to normal operation.
