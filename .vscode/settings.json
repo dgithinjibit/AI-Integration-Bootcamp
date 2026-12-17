@@ -27,7 +27,7 @@
 	"xml.foldings.includeClosingTagInFold": true,
 	"xml.format.closingBracketNewLine": true,
 	"xml.format.splitAttributes": "alignWithFirstAttr",
-	"editor.formatOnPaste": true,
+	"editor.formatOnPaste": false,
 	"python.analysis.typeCheckingMode": "basic",
 	"git.autofetch": true,
 	"git.enableSmartCommit": true,

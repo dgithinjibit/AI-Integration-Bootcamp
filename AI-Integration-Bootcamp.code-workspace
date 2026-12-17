@@ -22,5 +22,6 @@
 		"terminal.integrated.initialHint": false,
 		"dbcode.resultLocation": "panel",
 		"chat.checkpoints.enabled": false,
+		"editor.formatOnPaste": false,
 	},
 }
